@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tic Tac Toe</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1 class="heading">Tic Tac Toe</h1>
+      <button class="startbtn" onclick="startGame()">Start Game</button>
+      <div id="board" class="board">
+        <div class="cell" onclick="playerMove(0)"></div>
+        <div class="cell" onclick="playerMove(1)"></div>
+        <div class="cell" onclick="playerMove(2)"></div>
+        <div class="cell" onclick="playerMove(3)"></div>
+        <div class="cell" onclick="playerMove(4)"></div>
+        <div class="cell" onclick="playerMove(5)"></div>
+        <div class="cell" onclick="playerMove(6)"></div>
+        <div class="cell" onclick="playerMove(7)"></div>
+        <div class="cell" onclick="playerMove(8)"></div>
+      </div>
+      <div id="message" class="message"></div>
+      <!-- <button onclick="resetGame()">Reset Game</button> -->
+      <button class="resetbtn startbtn" onclick="location.reload()">Reset Game</button>
+    </div>
+    <script>
+      // Game variables
+      let board = ["", "", "", "", "", "", "", "", ""];
+      let currentPlayer = "X";
+      let gameActive = false;
+      let player1Name;
+      let player2Name;
+
+      // Winning combinations
+      const WINNING_COMBOS = [
+        [0, 1, 2],
+        [3, 4, 5],
+        [6, 7, 8], // Rows
+        [0, 3, 6],
+        [1, 4, 7],
+        [2, 5, 8], // Columns
+        [0, 4, 8],
+        [2, 4, 6], // Diagonals
+      ];
+
+      // Function to start the game
+      function startGame() {
+        player1Name = prompt("Enter the name of Player 1");
+        player2Name = prompt("Enter the name of Player 2");
+        if (player1Name && player2Name) {
+          gameActive = true;
+          document.getElementById("board").style.display = "grid";
+        }
+      }
+
+      // Function to handle player move
+      function playerMove(cellIndex) {
+        if (board[cellIndex] === "" && gameActive) {
+          board[cellIndex] = currentPlayer;
+          document.getElementsByClassName("cell")[cellIndex].innerText =
+            currentPlayer;
+          checkResult();
+          togglePlayer();
+        }
+      }
+
+      // Function to toggle current player
+      function togglePlayer() {
+        currentPlayer = currentPlayer === "X" ? "O" : "X";
+      }
+
+      // Function to check game result
+      function checkResult() {
+        for (let combo of WINNING_COMBOS) {
+          if (
+            board[combo[0]] !== "" &&
+            board[combo[0]] === board[combo[1]] &&
+            board[combo[1]] === board[combo[2]]
+          ) {
+            gameActive = false;
+            document.getElementById("message").innerText = `${
+              currentPlayer === "X" ? player1Name : player2Name
+            } wins!`;
+            return;
+          }
+        }
+        if (!board.includes("")) {
+          gameActive = false;
+          document.getElementById("message").innerText = `It's a tie!`;
+        }
+      }
+
+      // Function to reset the game
+      function resetGame() {
+        board = ["", "", "", "", "", "", "", "", ""];
+        currentPlayer = "X";
+        gameActive = false;
+        document
+          .getElementsByClassName("cell")
+          .forEach((cell) => (cell.innerText = ""));
+        document.getElementById("message").innerText = "";
+        document.getElementById("board").style.display = "none";
+      }
+    </script>
+  </body>
+</html>
